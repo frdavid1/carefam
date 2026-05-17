@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carefam — From passive to proactive · David Friedenberg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f1eee6;
+    --bg-2: #e9e5db;
+    --paper: #ffffff;
+    --ink: #161616;
+    --text: #2c2c2c;
+    --muted: #6e6e6e;
+    --dim: #9a9a96;
+    --line: #d4d0c5;
+    --line-soft: #e6e2d6;
+    --line-strong: #b9b4a6;
+    --hover: #f7f5ee;
+    --chip: #efece3;
+    --signal: #b8472f;
+    --signal-soft: #f4dfd6;
+    --signal-bg: #fbeee8;
+    --ok: #4a6a4a;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --maxw: 1100px;
+    --pad: clamp(20px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--ink); color: var(--paper); }
+
+  /* ---------- header ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 80;
+    background: rgba(241,238,230,0.92);
+    backdrop-filter: saturate(150%) blur(14px);
+    border-bottom: 1px solid var(--line);
+    width: 100%;
+  }
+  .topbar-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 14px 0;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .topbar a.brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--ink);
+  }
+  .topbar a.brand .dot {
+    width: 8px; height: 8px; border-radius: 999px;
+    background: var(--signal);
+  }
+  .topbar .right { color: var(--muted); }
+
+  /* ---------- common ---------- */
+  section {
+    padding: clamp(64px, 8vw, 110px) var(--pad);
+    position: relative;
+  }
+  .container {
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label .n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 10px; font-weight: 600;
+  }
+  .section-label .rule {
+    flex: 1; height: 1px; background: var(--line);
+    max-width: 60px;
+  }
+
+  h1, h2, h3, h4 { color: var(--ink); margin: 0; text-wrap: pretty; }
+
+  h2.section-title {
+    font-family: var(--sans);
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    margin: 0 0 14px 0;
+  }
+  p.intro {
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.6;
+    color: var(--text);
+    max-width: 64ch;
+    margin: 0;
+  }
+  p { line-height: 1.6; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: clamp(110px, 14vw, 180px) var(--pad) clamp(80px, 9vw, 120px);
+    background: var(--bg);
+  }
+  .hero-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+  }
+  .hero .label {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: var(--sans);
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 28px 0;
+  }
+  .hero h1 .accent { color: var(--signal); }
+
+  .hero-brief {
+    margin: 0 0 36px 0;
+    max-width: 64ch;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .hero-brief p {
+    margin: 0; font-size: clamp(15px, 1.3vw, 17px);
+    color: var(--text); line-height: 1.6;
+  }
+  .hero-brief b { color: var(--ink); font-weight: 600; }
+  .hero-brief .task {
+    margin-top: 4px;
+    padding: 14px 18px;
+    border-left: 2px solid var(--signal);
+    background: var(--paper);
+    border-radius: 0 4px 4px 0;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .hero-brief .task .k {
+    display: block;
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 6px;
+  }
+
+  .hero .meta {
+    margin-top: 40px;
+    display: flex; gap: clamp(32px, 4vw, 64px);
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .hero .meta .item .k {
+    display: block;
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .hero .meta .item .v {
+    font-size: 15px; color: var(--ink); font-weight: 500;
+  }
+
+  /* ---------- 01 PROBLEM ---------- */
+  #problem { background: var(--bg); }
+
+  .core-problem {
+    margin: 48px 0 56px;
+    padding: 32px clamp(28px, 4vw, 44px);
+    border-left: 3px solid var(--signal);
+    background: var(--paper);
+    border-radius: 0 6px 6px 0;
+  }
+  .core-problem .k {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 14px;
+    display: block;
+  }
+  .core-problem .big {
+    font-size: clamp(20px, 2.1vw, 26px);
+    line-height: 1.35;
+    color: var(--ink);
+    letter-spacing: -0.012em;
+    margin: 0 0 14px 0;
+    font-weight: 500;
+    max-width: 52ch;
+  }
+  .core-problem .big em {
+    font-style: normal;
+    color: var(--signal);
+  }
+  .core-problem .small {
+    font-size: 14.5px; color: var(--text);
+    margin: 0; line-height: 1.6;
+    max-width: 62ch;
+  }
+  .core-problem .small b {
+    color: var(--ink); font-weight: 600;
+  }
+
+  .problem-body {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(40px, 6vw, 80px);
+    align-items: start;
+  }
+  .problem-body p {
+    margin: 0 0 18px 0;
+    font-size: 16px; line-height: 1.65;
+    color: var(--text);
+    max-width: 56ch;
+  }
+  .problem-body p:last-child { margin-bottom: 0; }
+  .problem-body b { color: var(--ink); font-weight: 600; }
+
+  .today-diagram {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .today-diagram .tag {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .today-diagram .step {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 14px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--line);
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .today-diagram .step:last-child { border-bottom: 0; }
+  .today-diagram .step .i {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted);
+  }
+  .today-diagram .step b { color: var(--ink); font-weight: 600; }
+  .today-diagram .step .pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-family: var(--mono); font-size: 11px;
+    background: var(--signal-bg);
+    color: var(--signal);
+    border: 1px solid var(--signal-soft);
+    margin-left: 4px;
+  }
+
+  /* ---------- 02 ANALOGS ---------- */
+  #analogs { background: var(--bg-2); }
+  .analogs-body { margin-top: 48px; }
+
+  .domain-prose {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(28px, 4vw, 60px);
+    margin-bottom: 64px;
+    align-items: start;
+  }
+  .domain-prose .d .name {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .domain-prose .d h3 {
+    font-size: 22px; font-weight: 600; color: var(--ink);
+    margin: 0 0 14px 0;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  .domain-prose .d p {
+    font-size: 14.5px; color: var(--text);
+    line-height: 1.6;
+    max-width: 48ch;
+    margin: 0;
+  }
+  .domain-prose .d p + p { margin-top: 12px; }
+  .domain-prose .d b { color: var(--ink); font-weight: 600; }
+
+  /* the pattern — highlighted bottom line */
+  .pattern-block {
+    background: var(--ink);
+    color: #e9e5da;
+    border-radius: 8px;
+    padding: clamp(36px, 5vw, 56px);
+  }
+  .pattern-block .head {
+    margin-bottom: 32px;
+  }
+  .pattern-block .head .k {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 12px;
+    display: block;
+  }
+  .pattern-block .head h3 {
+    font-size: clamp(22px, 2.4vw, 30px);
+    color: #faf7ef; font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+    max-width: 32ch;
+  }
+  .pattern-block .head .sub {
+    margin-top: 10px;
+    font-size: 14px; color: #c3bcb1;
+    max-width: 56ch;
+    line-height: 1.55;
+  }
+  .pattern-block .layers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #2c2a26;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .pattern-block .layer {
+    background: #1f1d1a;
+    padding: 28px;
+  }
+  .pattern-block .layer .n {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--signal);
+    letter-spacing: 0.16em;
+    margin-bottom: 12px;
+  }
+  .pattern-block .layer h4 {
+    font-size: 17px; font-weight: 600; color: #faf7ef;
+    margin: 0 0 10px 0;
+    letter-spacing: -0.005em;
+  }
+  .pattern-block .layer p {
+    margin: 0; font-size: 13.5px; color: #c3bcb1;
+    line-height: 1.55;
+  }
+
+  /* ---------- 03 INSPIRATION ---------- */
+  #inspiration { background: var(--bg); }
+  .insp-group {
+    margin-top: 56px;
+  }
+  .insp-group:first-of-type { margin-top: 48px; }
+  .insp-group-head {
+    display: flex; align-items: baseline; gap: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: 28px;
+  }
+  .insp-group-head h3 {
+    font-size: 22px; font-weight: 600; color: var(--ink);
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .insp-list {
+    display: flex; flex-direction: column;
+    gap: 44px;
+  }
+  .insp {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: clamp(24px, 3vw, 44px);
+    align-items: start;
+  }
+  .insp .left .src {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .insp .left h4 {
+    font-size: 16px; font-weight: 600; color: var(--ink);
+    margin: 0 0 10px 0;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+  }
+  .insp .left p {
+    margin: 0; font-size: 13.5px; color: var(--muted);
+    line-height: 1.6;
+  }
+  .insp .shot {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .insp .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  /* ---------- 04 SOLUTION ---------- */
+  #solution { background: var(--bg-2); }
+  .sol-body { margin-top: 48px; }
+  .sol-loop {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-bottom: 56px;
+    position: relative;
+  }
+  .sol-loop .node {
+    text-align: center;
+    padding: 12px 8px;
+    position: relative;
+  }
+  .sol-loop .node .k {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--muted); letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .sol-loop .node .v {
+    font-size: 15px; font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .sol-loop .node + .node::before {
+    content: '→';
+    position: absolute;
+    left: -8px; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--mono); font-size: 14px;
+    color: var(--line-strong);
+  }
+
+  .comps-simple {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .comp-row {
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    padding: 20px 22px;
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .comp-row .n {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.14em;
+    padding-top: 3px;
+  }
+  .comp-row h4 {
+    font-size: 15px; font-weight: 600; color: var(--ink);
+    margin: 0 0 6px 0;
+    letter-spacing: -0.005em;
+  }
+  .comp-row p {
+    margin: 0; font-size: 13px; color: var(--text);
+    line-height: 1.55;
+  }
+
+  /* ---------- 05 WIREFRAMES (inline mocks) ---------- */
+  #wireframes { background: var(--bg); }
+  .wf-list {
+    margin-top: 48px;
+    display: flex; flex-direction: column;
+    gap: 56px;
+  }
+  .wf-frame {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: clamp(24px, 3vw, 44px);
+    align-items: start;
+  }
+  .wf-frame .left .num {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--signal);
+    letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .wf-frame .left h4 {
+    font-size: 17px; font-weight: 600; color: var(--ink);
+    margin: 0 0 10px 0;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+  }
+  .wf-frame .left p {
+    font-size: 13.5px; color: var(--muted);
+    margin: 0; line-height: 1.6;
+  }
+  .wf-mock {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+
+  /* shared mock primitives */
+  .mock-bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line-soft);
+    background: #fbfaf5;
+    font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .mock-bar .ttl {
+    color: var(--ink); font-weight: 600;
+    letter-spacing: -0.005em;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    text-transform: none;
+  }
+  .mock-bar .traffic {
+    display: inline-flex; gap: 5px;
+  }
+  .mock-bar .traffic span {
+    width: 8px; height: 8px; border-radius: 999px;
+    background: var(--line);
+  }
+  .mock-bar .right { margin-left: auto; }
+
+  .mock-body { padding: 18px; }
+
+  /* mock — list rows */
+  .mr {
+    display: grid;
+    grid-template-columns: 22px 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 6px;
+    border-bottom: 1px dotted var(--line);
+    font-size: 12.5px;
+  }
+  .mr:last-child { border-bottom: 0; }
+  .mr .av {
+    width: 22px; height: 22px; border-radius: 999px;
+    background: repeating-linear-gradient(135deg, #d6d2c6 0 4px, #e7e3d6 4px 8px);
+    border: 1px solid var(--line);
+  }
+  .mr .nm { color: var(--ink); font-weight: 600; }
+  .mr .meta {
+    font-family: var(--mono); font-size: 10.5px;
+    color: var(--muted); letter-spacing: 0.04em;
+  }
+  .mr .badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-family: var(--mono); font-size: 10px;
+    background: var(--chip); color: var(--text);
+    border: 1px solid var(--line-soft);
+    letter-spacing: 0.02em;
+  }
+  .mr .badge.stall {
+    background: var(--signal-bg); color: var(--signal);
+    border-color: var(--signal-soft);
+    font-weight: 600;
+  }
+  .mr .badge.stall .dot {
+    width: 5px; height: 5px; background: var(--signal); border-radius: 999px;
+  }
+
+  .section-h {
+    font-size: 11px;
+    color: var(--ink);
+    font-family: var(--mono);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin: 18px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line-soft);
+    display: flex; gap: 10px; align-items: baseline;
+    font-weight: 600;
+  }
+  .section-h .ct {
+    margin-left: auto;
+    color: var(--muted); font-weight: 500;
+  }
+
+  /* HM group */
+  .hm-grp { margin-bottom: 14px; }
+  .hm-grp:last-child { margin-bottom: 0; }
+  .hm-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 4px 8px;
+    border-bottom: 1px solid var(--line-soft);
+    margin-bottom: 8px;
+  }
+  .hm-bar .av {
+    width: 20px; height: 20px; border-radius: 999px;
+    background: #2c5b66; color: #fff;
+    font-family: var(--mono); font-size: 8.5px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: 0.04em;
+  }
+  .hm-bar .nm { font-size: 11.5px; color: var(--ink); font-weight: 600; }
+  .hm-bar .ro {
+    font-family: var(--mono); font-size: 9px;
+    color: var(--muted); letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .hm-bar .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 2px 7px; border-radius: 3px;
+    font-family: var(--mono); font-size: 9px;
+    letter-spacing: 0.04em;
+    background: #eef1ec; color: #3a4a3a;
+    border: 1px solid #d4ddca;
+  }
+  .hm-bar .check-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px;
+    font-family: var(--sans); font-size: 10.5px;
+    font-weight: 600;
+    background: var(--ink); color: var(--paper);
+    border-radius: 4px;
+    letter-spacing: -0.005em;
+  }
+  .hm-bar .check-cta .arr {
+    font-family: var(--mono); opacity: 0.7; font-weight: 500;
+  }
+  .hm-bar .right { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+
+  .cand-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 4px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+  }
+  .cand-row:last-child { margin-bottom: 0; }
+  .cand-row .av {
+    width: 24px; height: 24px; border-radius: 999px;
+    background: repeating-linear-gradient(135deg, #d6d2c6 0 4px, #e7e3d6 4px 8px);
+    border: 1px solid var(--line);
+  }
+  .cand-row .nm { color: var(--ink); font-weight: 600; }
+  .cand-row .sub {
+    font-family: var(--mono); font-size: 9.5px;
+    color: var(--muted); margin-top: 2px;
+  }
+  .cand-row .stall {
+    text-align: right;
+    padding-left: 10px;
+    border-left: 1px solid var(--line-soft);
+  }
+  .cand-row .stall .k {
+    font-family: var(--mono); font-size: 8.5px;
+    color: var(--muted); letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: block;
+  }
+  .cand-row .stall .v {
+    font-family: var(--mono); font-size: 17px;
+    font-weight: 600; color: var(--signal);
+    line-height: 1.05;
+    margin-top: 2px;
+  }
+  .cand-row .stall .v .u { font-size: 10px; font-weight: 500; opacity: 0.75; margin-left: 1px; }
+  .cand-row .chev { color: var(--dim); font-size: 14px; }
+
+  /* email mock */
+  .email .em-head {
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .email .em-head h5 {
+    margin: 0 0 8px 0;
+    font-size: 17px; font-weight: 600;
+    color: var(--ink); letter-spacing: -0.008em;
+    line-height: 1.3;
+  }
+  .email .em-head .row {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--text);
+    padding: 3px 0;
+    line-height: 1.5;
+  }
+  .email .em-head .row .lbl {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--muted); letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .email .em-head .row b { color: var(--ink); }
+  .email .em-body {
+    padding: 18px 22px;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .email .em-body p { margin: 0 0 10px; }
+  .email .em-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 14px;
+    background: #fbfaf5;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin: 8px 0;
+  }
+  .email .em-card .nm { font-weight: 600; color: var(--ink); font-size: 13px; }
+  .email .em-card .meta {
+    font-family: var(--mono); font-size: 10px;
+    color: var(--muted); letter-spacing: 0.04em;
+    margin-top: 2px;
+  }
+  .email .em-card .stall {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--signal); font-weight: 600;
+  }
+  .email .em-card .cta {
+    background: var(--ink); color: var(--paper);
+    padding: 6px 12px; border-radius: 4px;
+    font-size: 11px; font-weight: 600;
+  }
+  .email .em-foot {
+    padding: 12px 22px;
+    border-top: 1px dashed var(--line);
+    font-family: var(--mono); font-size: 10px;
+    color: var(--muted); letter-spacing: 0.04em;
+    line-height: 1.6;
+  }
+
+  /* settings mock */
+  .settings .row {
+    display: grid;
+    grid-template-columns: 1.2fr 2.4fr;
+    gap: 16px;
+    padding: 14px 6px;
+    border-bottom: 1px dotted var(--line);
+    align-items: center;
+    font-size: 12.5px;
+  }
+  .settings .row.head {
+    padding-top: 6px; padding-bottom: 10px;
+    font-family: var(--mono); font-size: 9.5px;
+    color: var(--muted); letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line);
+  }
+  .settings .row:last-child { border-bottom: 0; }
+  .settings .stage-cell {
+    display: flex; flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .settings .stage-cell .nm {
+    font-weight: 600; color: var(--ink);
+    font-size: 13px;
+    letter-spacing: -0.005em;
+  }
+  .settings .stage-cell .ord {
+    font-family: var(--mono); font-size: 9.5px;
+    color: var(--muted); letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .settings .num {
+    display: inline-flex; align-items: baseline; gap: 4px;
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--paper);
+    font-family: var(--mono); font-size: 12px;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .settings .num .u {
+    font-size: 10px; color: var(--muted); font-weight: 500;
+  }
+  .settings .tpl {
+    background: #fbfaf5;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 11.5px; color: var(--text);
+    line-height: 1.5;
+  }
+  .settings .tpl .var {
+    display: inline-block;
+    padding: 0 4px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 2px;
+    font-family: var(--mono); font-size: 10px;
+    color: var(--ink); background: var(--paper);
+  }
+
+  /* ---------- 06 METRICS ---------- */
+  #metrics { background: var(--bg-2); }
+  .metrics-body { margin-top: 48px; }
+  .north {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-bottom: 28px;
+  }
+  .north .k {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--signal);
+    padding-right: 28px;
+    border-right: 1px solid var(--line);
+  }
+  .north .v {
+    font-size: clamp(18px, 1.8vw, 22px);
+    font-weight: 600; color: var(--ink);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .north .v .note {
+    display: block; margin-top: 6px;
+    font-size: 13px; font-weight: 400; color: var(--muted);
+    letter-spacing: 0;
+  }
+
+  .leading-simple {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .ind-row {
+    background: var(--paper);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+  .ind-row .k {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .ind-row h4 {
+    font-size: 15px; font-weight: 600; color: var(--ink);
+    margin: 0 0 6px 0;
+    letter-spacing: -0.005em;
+  }
+  .ind-row p {
+    margin: 0 0 8px 0; font-size: 13px; color: var(--text);
+    line-height: 1.55;
+  }
+.guards {
+    margin-top: 36px;
+    display: flex; gap: 28px;
+    flex-wrap: wrap;
+    padding: 22px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .guards .k {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted);
+    flex: 0 0 100px;
+    padding-top: 4px;
+  }
+  .guards .list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    flex: 1;
+  }
+  .guards .g h5 {
+    font-size: 13.5px; font-weight: 600; color: var(--ink);
+    margin: 0 0 4px 0;
+  }
+  .guards .g p {
+    font-size: 12.5px; color: var(--text);
+    line-height: 1.55; margin: 0;
+  }
+
+  /* ---------- 07 DEV PLAN ---------- */
+  #plan { background: var(--bg); }
+  .plan-body { margin-top: 48px; }
+  .plan-list {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 8px 28px;
+  }
+  .plan-row {
+    display: grid;
+    grid-template-columns: 50px 1fr auto;
+    gap: 28px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px dotted var(--line);
+  }
+  .plan-row:last-child { border-bottom: 0; }
+  .plan-row .step-num {
+    font-family: var(--sans);
+    font-size: 30px; font-weight: 600; color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .plan-row h5 {
+    font-size: 16px; font-weight: 600; color: var(--ink);
+    margin: 0 0 4px 0;
+    letter-spacing: -0.005em;
+  }
+  .plan-row p {
+    margin: 0; font-size: 13px; color: var(--text);
+    line-height: 1.55;
+  }
+  .plan-row .area {
+    font-family: var(--mono); font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    background: var(--chip);
+    white-space: nowrap;
+  }
+
+  .phase2-row {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    align-items: start;
+    padding: 20px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .phase2-row .k {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 4px;
+  }
+  .phase2-row .k b {
+    color: var(--ink); display: block;
+    font-family: var(--sans); font-size: 14px;
+    letter-spacing: -0.005em; text-transform: none;
+    margin-top: 4px;
+  }
+  .phase2-row ul {
+    margin: 0; padding: 0; list-style: none;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 6px 28px;
+  }
+  .phase2-row li {
+    font-size: 13px; color: var(--text);
+    line-height: 1.55;
+    padding-left: 12px; position: relative;
+  }
+  .phase2-row li::before {
+    content: '·';
+    position: absolute; left: 2px; top: 0;
+    color: var(--dim);
+  }
+
+  /* ---------- CLOSING ---------- */
+  #closing { background: var(--bg-2); text-align: center; }
+  #closing .closing-inner { max-width: 540px; margin: 0 auto; }
+  #closing .big-thanks {
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 600; letter-spacing: -0.03em;
+    color: var(--ink); line-height: 1.05;
+    margin: 0 0 12px;
+  }
+  #closing .sub-thanks {
+    font-size: clamp(16px, 1.4vw, 20px);
+    color: var(--text); margin: 0 0 40px;
+    line-height: 1.5;
+  }
+  #closing .contact {
+    display: inline-flex; flex-direction: column; gap: 6px;
+    padding: 20px 28px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+  }
+  #closing .contact .name {
+    font-weight: 600; color: var(--ink);
+    font-size: 16px; letter-spacing: -0.005em;
+  }
+  #closing .contact .detail {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--muted); letter-spacing: 0.06em;
+  }
+
+  /* ---------- PASSWORD GATE ---------- */
+  #pw-gate {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  #pw-gate.hidden { display: none; }
+  .pw-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: clamp(36px, 5vw, 56px);
+    max-width: 420px; width: 100%;
+    text-align: center;
+  }
+  .pw-box .dot-lock {
+    width: 36px; height: 36px; border-radius: 999px;
+    background: var(--signal); margin: 0 auto 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pw-box .dot-lock svg { width: 16px; height: 16px; fill: #fff; }
+  .pw-box h2 {
+    font-size: 22px; font-weight: 600; color: var(--ink);
+    letter-spacing: -0.015em; margin: 0 0 6px;
+  }
+  .pw-box p {
+    font-size: 13.5px; color: var(--muted);
+    margin: 0 0 28px; line-height: 1.5;
+  }
+  .pw-field {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .pw-field input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    font-family: var(--mono); font-size: 14px;
+    color: var(--ink); background: var(--bg);
+    outline: none; letter-spacing: 0.08em;
+    transition: border-color 0.15s;
+  }
+  .pw-field input:focus { border-color: var(--ink); }
+  .pw-field input.error { border-color: var(--signal); }
+  .pw-field button {
+    padding: 11px 14px;
+    background: var(--ink); color: var(--paper);
+    border: none; border-radius: 5px;
+    font-family: var(--sans); font-size: 14px; font-weight: 600;
+    cursor: pointer; letter-spacing: -0.005em;
+    transition: opacity 0.15s;
+  }
+  .pw-field button:hover { opacity: 0.85; }
+  .pw-error {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--signal); letter-spacing: 0.06em;
+    margin-top: 2px; min-height: 16px;
+    text-align: left;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 48px var(--pad);
+    background: var(--ink);
+    color: #a6a098;
+  }
+  .foot-inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: flex; justify-content: space-between;
+    gap: 24px; align-items: center;
+    flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .foot-inner b { color: #faf7ef; font-weight: 600; }
+  .foot-inner a { color: #ffd7c5; text-decoration: none; }
+  .foot-inner a:hover { text-decoration: underline; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 880px) {
+    .topbar-inner { gap: 12px; }
+    .topbar a.brand span:not(.dot),
+    .topbar .right { white-space: nowrap; font-size: 10px; }
+    .problem-body { grid-template-columns: 1fr; gap: 32px; }
+    .domain-prose { grid-template-columns: 1fr; }
+    .pattern-block .layers { grid-template-columns: 1fr; }
+    .insp, .wf-frame { grid-template-columns: 1fr; gap: 14px; }
+    .sol-loop { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .sol-loop .node + .node::before { display: none; }
+    .comps-simple { grid-template-columns: 1fr; }
+    .north { grid-template-columns: 1fr; gap: 14px; }
+    .north .k { padding-right: 0; border-right: none; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+    .leading-simple { grid-template-columns: 1fr; gap: 10px; }
+    .guards { flex-direction: column; }
+    .guards .k { flex: none; }
+    .guards .list { grid-template-columns: 1fr; }
+    .plan-row { grid-template-columns: auto 1fr; gap: 14px; }
+    .plan-row .area { grid-column: 1 / -1; justify-self: start; }
+    .phase2-row { grid-template-columns: 1fr; }
+    .phase2-row ul { grid-template-columns: 1fr; }
+    .settings .row { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="pw-gate">
+  <div class="pw-box">
+    <div class="dot-lock">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm3.1-9H8.9V6a3.1 3.1 0 0 1 6.2 0v2z"/>
+      </svg>
+    </div>
+    <h2>Carefam · Home Assignment</h2>
+    <p>Enter the password to view this document.</p>
+    <div class="pw-field">
+      <input type="password" id="pw-input" placeholder="Password" autocomplete="off">
+      <div class="pw-error" id="pw-error"></div>
+      <button id="pw-btn">Enter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="dot"></span>
+      <span>Carefam · Home Assignment</span>
+    </a>
+    <span class="right">David Friedenberg</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="label">Carefam · Product Home Assignment</div>
+    <h1>
+      From passive<br>
+      to <span class="accent">proactive</span>.
+    </h1>
+
+    <div class="hero-brief">
+      <p>One of Carefam's KPI is time-to-hire — specifically the gap between interview completion and orientation day. Today, recruiters get a weekly email and chase facility hiring managers via reply-all to unstick candidates.</p>
+      <div class="task">
+        <span class="k">The assignment</span>
+        Propose a feature to shorten the time from interview to orientation day — explain the problem, the solution, why it works, how to measure it, and a short dev plan.
+      </div>
+    </div>
+
+    <div class="meta">
+      <div class="item">
+        <span class="k">Submitted by</span>
+        <span class="v">David Friedenberg</span>
+      </div>
+      <div class="item">
+        <span class="k">For</span>
+        <span class="v">Carefam · Product Team</span>
+      </div>
+      <div class="item">
+        <span class="k">Date</span>
+        <span class="v">May 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 — PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="section-label"><span class="n">01</span> The problem <span class="rule"></span></div>
+    <h2 class="section-title">The system is passive.</h2>
+    <p class="intro">
+      Today, recruiters get a weekly email by time — not by trigger. When a candidate stalls, they only find out days later, and then have to do everything manually.
+    </p>
+
+    <div class="core-problem">
+      <span class="k">The core problem</span>
+      <p class="big">
+        Regional recruiters only learn something's wrong when it's <em>already too late to fix</em> — and when they do, the only thing they can do is send an email and hope.
+      </p>
+      <p class="small">
+        The problem isn't visibility — it's <b>timely signal + frictionless action</b>. They need to know sooner and be able to do something meaningful in that same moment.
+      </p>
+    </div>
+
+    <div class="problem-body">
+      <div>
+        <p>
+          <b>Once a week, an email lands.</b> The recruiter scans it, opens the dashboard, finds the stalls, drafts a reply-all, and hopes the hiring manager responds. Nothing in the product tells them when something goes wrong — they have to come looking.
+        </p>
+        <p>
+          By the time they notice, the candidate may have already accepted another offer.
+        </p>
+      </div>
+
+      <div class="today-diagram">
+        <div class="tag">Today · The loop</div>
+        <div class="step"><span class="i">01</span><span><b>Weekly email lands</b> <span class="pill">by time</span></span></div>
+        <div class="step"><span class="i">02</span><span>Recruiter scans 47 names</span></div>
+        <div class="step"><span class="i">03</span><span>Opens dashboard, finds stalls</span></div>
+        <div class="step"><span class="i">04</span><span>Drafts a reply-all email</span></div>
+        <div class="step"><span class="i">05</span><span>Hopes for a response <span class="pill">untracked</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 — ANALOGOUS DOMAINS -->
+<section id="analogs">
+  <div class="container">
+    <div class="section-label"><span class="n">02</span> Analogous domains <span class="rule"></span></div>
+    <h2 class="section-title">Inspiration from similar domains.</h2>
+    <p class="intro">
+      The same shape of problem — one coordinator, many counterparts, delay = lost outcome — lives in two well-solved domains. Each gives us part of the answer.
+    </p>
+
+    <div class="analogs-body">
+      <div class="domain-prose">
+
+        <article class="d">
+          <span class="name">Monday · Asana · Jira</span>
+          <h3>Project management</h3>
+          <p>
+            A PM coordinates a team they don't directly manage. Work moves through stages. If a task gets stuck, the PM needs to know — but no one's going to walk over and tell them.
+          </p>
+        </article>
+
+        <article class="d">
+          <span class="name">Salesforce · HubSpot · Pipedrive</span>
+          <h3>Sales CRM</h3>
+          <p>
+            A sales manager owns the close date but doesn't own the rep's behavior. Deals move through a pipeline; if one goes quiet, that's a leading indicator of loss.
+          </p>
+        </article>
+
+      </div>
+
+      <div class="pattern-block">
+        <div class="head">
+          <span class="k">The bottom line</span>
+          <h3>Both converge on the same 3 layers.</h3>
+          <div class="sub">This is the structure we're applying to Carefam.</div>
+        </div>
+        <div class="layers">
+          <div class="layer">
+            <div class="n">Layer 01</div>
+            <h4>Detect</h4>
+            <p>Trigger-based, not time-based. The system watches the pipeline; the user doesn't.</p>
+          </div>
+          <div class="layer">
+            <div class="n">Layer 02</div>
+            <h4>Surface</h4>
+            <p>A focused exception queue — only the items that need attention, not the full list.</p>
+          </div>
+          <div class="layer">
+            <div class="n">Layer 03</div>
+            <h4>Act</h4>
+            <p>One-tap action from the same screen. Logged. Visible. Resets the clock.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 — INSPIRATION -->
+<section id="inspiration">
+  <div class="container">
+    <div class="section-label"><span class="n">03</span> Inspiration <span class="rule"></span></div>
+    <h2 class="section-title">What this looks like in shipping products.</h2>
+    <p class="intro">
+      Screenshots that informed the proposal, grouped by feature.
+    </p>
+
+    <!-- AUTOMATIONS -->
+    <div class="insp-group">
+      <div class="insp-group-head">
+        <h3>Automations</h3>
+      </div>
+      <div class="insp-list">
+
+        <article class="insp">
+          <div class="left">
+            <span class="src">MONDAY</span>
+            <h4>Trigger-based system.</h4>
+            <p>When something happens, you get notified.</p>
+          </div>
+          <div class="shot">
+            <img src="assets/monday-automations.png" alt="Monday.com automations with Stuck status">
+          </div>
+        </article>
+
+        <article class="insp">
+          <div class="left">
+            <span class="src">HUBSPOT</span>
+            <h4>Detect → notify → flag, in one chain.</h4>
+            <p>Trigger fires automatically. Notifies the owner. Creates an "Onboarding At Risk" task.</p>
+          </div>
+          <div class="shot">
+            <img src="assets/hubspot-automations.png" alt="HubSpot automation chain — Overdue tasks trigger">
+          </div>
+        </article>
+
+        <article class="insp">
+          <div class="left">
+            <span class="src">GREENHOUSE</span>
+            <h4>Stage transitions trigger actions.</h4>
+            <p>Already shipped in a recruiting context — Carefam needs the stall-trigger variant.</p>
+          </div>
+          <div class="shot">
+            <img src="assets/greenhouse-automations.png" alt="Greenhouse stage-triggered automation">
+          </div>
+        </article>
+
+        <article class="insp">
+          <div class="left">
+            <span class="src">ASANA</span>
+            <h4>No-code automation for non-engineers.</h4>
+            <p>A recruiter can configure triggers without filing a ticket.</p>
+          </div>
+          <div class="shot">
+            <img src="assets/asana-automations.jpeg" alt="Asana automation rule builder">
+          </div>
+        </article>
+
+        <article class="insp">
+          <div class="left">
+            <span class="src">MONDAY</span>
+            <h4>Automations as a product, not a setting.</h4>
+            <p>Plain-English templates the user browses like an app store.</p>
+          </div>
+          <div class="shot">
+            <img src="assets/monday-recipes.webp" alt="Monday.com automation recipes">
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- PIPELINE -->
+    <div class="insp-group">
+      <div class="insp-group-head">
+        <h3>Pipeline</h3>
+      </div>
+      <div class="insp-list">
+
+        <article class="insp">
+          <div class="left">
+            <span class="src">HUBSPOT</span>
+            <h4>Pipeline board with per-stage load.</h4>
+            <p>Carefam's In-Process view is structurally this — without the at-risk signal layer.</p>
+          </div>
+          <div class="shot">
+            <img src="assets/hubspot-deal-stages-pipeline.png" alt="HubSpot deal stages pipeline">
+          </div>
+        </article>
+
+        <article class="insp">
+          <div class="left">
+            <span class="src">LEVER</span>
+            <h4>Funnel view, bottlenecks visible.</h4>
+            <p>Stage counts make it obvious where candidates are accumulating.</p>
+          </div>
+          <div class="shot">
+            <img src="assets/lever-pipeline.png" alt="Lever recruiting funnel">
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- OTHER -->
+    <div class="insp-group">
+      <div class="insp-group-head">
+        <h3>Other</h3>
+      </div>
+      <div class="insp-list">
+
+        <article class="insp">
+          <div class="left">
+            <span class="src">GREENHOUSE</span>
+            <h4>Set a goal — see if you're on track.</h4>
+            <p>Predicted vs. target start date with a live on-track / at-risk signal.</p>
+          </div>
+          <div class="shot">
+            <img src="assets/greenhouse-offer-forecast.png" alt="Greenhouse offer forecast">
+          </div>
+        </article>
+
+        <article class="insp">
+          <div class="left">
+            <span class="src">MONDAY</span>
+            <h4>Filters</h4>
+            <p>One click filters 582 tasks down to the 3 that are stuck.</p>
+          </div>
+          <div class="shot">
+            <img src="assets/monday-filters.png" alt="Monday.com quick filters by status">
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 04 — SUGGESTED SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <div class="section-label"><span class="n">04</span> Suggested solution <span class="rule"></span></div>
+    <h2 class="section-title">From passive to proactive.</h2>
+    <p class="intro">
+      The system detects stalls daily, notifies the hiring manager automatically, and keeps the recruiter informed as overseer. Default is automation <b>on</b> — manual nudges stay available as backup.
+    </p>
+
+    <div class="sol-body">
+      <div class="sol-loop">
+        <div class="node"><div class="k">01</div><div class="v">Detect stall</div></div>
+        <div class="node"><div class="k">02</div><div class="v">Group by HM</div></div>
+        <div class="node"><div class="k">03</div><div class="v">Auto-notify HM</div></div>
+        <div class="node"><div class="k">04</div><div class="v">Inform recruiter</div></div>
+      </div>
+
+      <div class="comps-simple">
+        <article class="comp-row">
+          <span class="n">A</span>
+          <div>
+            <h4>Stall detection — grouped by hiring manager.</h4>
+            <p>Daily job. Flags any candidate past their stage threshold with no logged activity. Three stalls under one manager = one consolidated message.</p>
+          </div>
+        </article>
+        <article class="comp-row">
+          <span class="n">B</span>
+          <div>
+            <h4>Automated HM notification.</h4>
+            <p>Sent from Carefam. One message per HM per day, listing every stalled candidate. Default on.</p>
+          </div>
+        </article>
+        <article class="comp-row">
+          <span class="n">C</span>
+          <div>
+            <h4>Recruiter oversight digest.</h4>
+            <p>"Here's what the system did today." Informational. Optional "add a personal note" link.</p>
+          </div>
+        </article>
+        <article class="comp-row">
+          <span class="n">D</span>
+          <div>
+            <h4>Candidate card — log + optional manual nudge.</h4>
+            <p>Activity timeline of every automated and manual send. Manual nudge stays as a one-tap option.</p>
+          </div>
+        </article>
+        <article class="comp-row">
+          <span class="n">E</span>
+          <div>
+            <h4>Per-stage automation settings.</h4>
+            <p>Threshold, message template, cooldown, and an "approval required" toggle. Ships with sensible defaults.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 — WIREFRAMES -->
+<section id="wireframes">
+  <div class="container">
+    <div class="section-label"><span class="n">05</span> Wireframes <span class="rule"></span></div>
+    <h2 class="section-title">The suggested solution.</h2>
+    <p class="intro">
+      Four mockups showing the system in action.
+    </p>
+
+    <div class="wf-list">
+
+      <!-- FRAME 01 — In-Process: Proposed -->
+      <article class="wf-frame">
+        <div class="left">
+          <span class="num">Dashboard</span>
+          <h4>In-Process view — proposed.</h4>
+          <p>The new default. A "Needs attention" banner and grouped exception queue at the top — organized by hiring manager — followed by the full pipeline below.</p>
+        </div>
+        <div class="wf-mock">
+          <div class="mock-bar">
+            <span class="traffic"><span></span><span></span><span></span></span>
+            <span class="ttl">Carefam — In-Process</span>
+            <span class="right">app.carefam.com</span>
+          </div>
+          <div class="mock-body">
+            <div class="needs-banner">
+              <span class="big">3</span>
+              <span class="txt">
+                <b>candidates stalled</b> · across 2 hiring managers
+                <span class="s">One check-in per manager — drafts pre-filled</span>
+              </span>
+            </div>
+
+            <div class="section-h">Needs attention <span class="ct">3 · 2 HMs</span></div>
+
+            <div class="hm-grp">
+              <div class="hm-bar">
+                <span class="av">SW</span>
+                <span class="nm">Sarah Wilkins</span>
+                <span class="ro">Taunton</span>
+                <span class="right">
+                  <span class="pill">Auto-notified Apr 26</span>
+                  <span class="check-cta">Check status <span class="arr">→</span></span>
+                </span>
+              </div>
+              <div class="cand-row">
+                <span class="av"></span>
+                <span>
+                  <span class="nm">Dawn Cudmore</span>
+                  <span class="sub">LPN · Interview Request</span>
+                </span>
+                <span class="stall">
+                  <span class="k">Stalled</span>
+                  <span class="v">12<span class="u">d</span></span>
+                </span>
+                <span class="chev">›</span>
+              </div>
+              <div class="cand-row">
+                <span class="av"></span>
+                <span>
+                  <span class="nm">Marcus Webb</span>
+                  <span class="sub">RN · Paperwork</span>
+                </span>
+                <span class="stall">
+                  <span class="k">Stalled</span>
+                  <span class="v">8<span class="u">d</span></span>
+                </span>
+                <span class="chev">›</span>
+              </div>
+            </div>
+
+            <div class="hm-grp">
+              <div class="hm-bar">
+                <span class="av" style="background: #7a5a3a;">PG</span>
+                <span class="nm">Patricia Greene</span>
+                <span class="ro">Brockton</span>
+                <span class="right">
+                  <span class="pill">Auto-notified Apr 27</span>
+                  <span class="check-cta">Check status <span class="arr">→</span></span>
+                </span>
+              </div>
+              <div class="cand-row">
+                <span class="av"></span>
+                <span>
+                  <span class="nm">Linda Ortiz</span>
+                  <span class="sub">CNA · Paperwork</span>
+                </span>
+                <span class="stall">
+                  <span class="k">Stalled</span>
+                  <span class="v">6<span class="u">d</span></span>
+                </span>
+                <span class="chev">›</span>
+              </div>
+            </div>
+
+            <div class="section-h">All in-process <span class="ct">9 candidates</span></div>
+
+            <div class="mr">
+              <span class="av"></span>
+              <span>
+                <span class="nm">Dawn Cudmore</span>
+                <span class="meta">LPN · Taunton</span>
+              </span>
+              <span class="badge stall"><span class="dot"></span>12d</span>
+              <span style="color: var(--dim);">›</span>
+            </div>
+            <div class="mr">
+              <span class="av"></span>
+              <span>
+                <span class="nm">Marcus Webb</span>
+                <span class="meta">RN · Taunton</span>
+              </span>
+              <span class="badge stall"><span class="dot"></span>8d</span>
+              <span style="color: var(--dim);">›</span>
+            </div>
+            <div class="mr">
+              <span class="av"></span>
+              <span>
+                <span class="nm">Linda Ortiz</span>
+                <span class="meta">CNA · Brockton</span>
+              </span>
+              <span class="badge stall"><span class="dot"></span>6d</span>
+              <span style="color: var(--dim);">›</span>
+            </div>
+            <div class="mr">
+              <span class="av"></span>
+              <span>
+                <span class="nm">Kim Berger</span>
+                <span class="meta">LPN · Taunton</span>
+              </span>
+              <span class="badge">Paperwork</span>
+              <span style="color: var(--dim);">›</span>
+            </div>
+            <div class="mr">
+              <span class="av"></span>
+              <span>
+                <span class="nm">Rose Amazan</span>
+                <span class="meta">RN · Taunton</span>
+              </span>
+              <span class="badge">Orientation</span>
+              <span style="color: var(--dim);">›</span>
+            </div>
+            <div class="mr">
+              <span class="av"></span>
+              <span>
+                <span class="nm">James Park</span>
+                <span class="meta">LPN · Sharon</span>
+              </span>
+              <span class="badge">Interview Req.</span>
+              <span style="color: var(--dim);">›</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- FRAME 02 — Auto-notification email to HM -->
+      <article class="wf-frame">
+        <div class="left">
+          <span class="num">HM email</span>
+          <h4>Auto-notification — sent to the hiring manager.</h4>
+          <p>One consolidated message per HM per day, sent from Carefam. Each candidate has a direct action link. Fires automatically — no recruiter action required.</p>
+        </div>
+        <div class="wf-mock email">
+          <div class="mock-bar">
+            <span class="traffic"><span></span><span></span><span></span></span>
+            <span class="ttl">Mail — Inbox</span>
+            <span class="right">Mon · 7:14 AM</span>
+          </div>
+          <div class="em-head">
+            <h5>2 candidates need your attention</h5>
+            <div class="row"><span class="lbl">From</span><span><b>Carefam</b> &lt;notifications@carefam.com&gt;</span></div>
+            <div class="row"><span class="lbl">To</span><span><b>Sarah Wilkins</b> · Hiring Manager, Carefam Taunton</span></div>
+            <div class="row"><span class="lbl">Date</span><span>Monday, Apr 28 · 7:14 AM</span></div>
+          </div>
+          <div class="em-body">
+            <p>Hi Sarah,</p>
+            <p>Here's where things stand for your facility this morning — these candidates have been waiting longer than usual. Each link takes you to the action you need.</p>
+
+            <div class="em-card">
+              <span class="av" style="width: 28px; height: 28px; border-radius: 999px; background: repeating-linear-gradient(135deg, #d6d2c6 0 4px, #e7e3d6 4px 8px); border: 1px solid var(--line);"></span>
+              <span>
+                <span class="nm">Dawn Cudmore</span>
+                <span class="meta">LPN · Interview Request · <span class="stall">12 days waiting</span></span>
+              </span>
+              <span class="cta">Schedule interview →</span>
+            </div>
+
+            <div class="em-card">
+              <span class="av" style="width: 28px; height: 28px; border-radius: 999px; background: repeating-linear-gradient(135deg, #d6d2c6 0 4px, #e7e3d6 4px 8px); border: 1px solid var(--line);"></span>
+              <span>
+                <span class="nm">Marcus Webb</span>
+                <span class="meta">RN · Paperwork · <span class="stall">8 days waiting</span></span>
+              </span>
+              <span class="cta">Upload paperwork →</span>
+            </div>
+
+            <p style="margin-top: 14px; margin-bottom: 0;">Questions? Reply to your regional recruiter directly.</p>
+          </div>
+          <div class="em-foot">
+            Sent automatically by Carefam · 1 of 1 today
+          </div>
+        </div>
+      </article>
+
+      <!-- FRAME 03 — Recruiter oversight digest -->
+      <article class="wf-frame">
+        <div class="left">
+          <span class="num">Recruiter digest</span>
+          <h4>Recruiter oversight digest.</h4>
+          <p>After HM notifications go out, the recruiter receives a summary of what the system did. Informational — not an assignment. Optional check-status link per HM.</p>
+        </div>
+        <div class="wf-mock email">
+          <div class="mock-bar">
+            <span class="traffic"><span></span><span></span><span></span></span>
+            <span class="ttl">Mail — Inbox</span>
+            <span class="right">Mon · 7:18 AM</span>
+          </div>
+          <div class="em-head">
+            <h5>3 stalled candidates were nudged today</h5>
+            <div class="row"><span class="lbl">From</span><span><b>Carefam</b> &lt;notifications@carefam.com&gt;</span></div>
+            <div class="row"><span class="lbl">To</span><span><b>David Friedenberg</b> · Regional Recruiter</span></div>
+            <div class="row"><span class="lbl">Date</span><span>Monday, Apr 28 · 7:18 AM</span></div>
+          </div>
+          <div class="em-body">
+            <p>Good morning, David.</p>
+            <p>Here's a summary of the messages the system sent on your behalf this morning. No action needed.</p>
+
+            <div class="em-card" style="grid-template-columns: 1fr; padding: 0; overflow: hidden;">
+              <div style="display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 10px 14px; gap: 12px;">
+                <span class="nm">Sarah Wilkins · Carefam Taunton</span>
+                <span style="font-family: var(--mono); font-size: 10.5px; color: var(--ink); border-bottom: 1px dotted var(--ink); padding-bottom: 1px; white-space: nowrap;">Check status →</span>
+              </div>
+              <div style="border-top: 1px solid var(--line-soft); padding: 8px 14px; display: flex; flex-direction: column; gap: 6px; background: var(--paper);">
+                <div style="display: grid; grid-template-columns: 1fr auto; align-items: center; font-size: 12px;">
+                  <span><span style="color: var(--ink); font-weight: 600;">Dawn Cudmore</span> <span style="font-family: var(--mono); font-size: 10px; color: var(--muted);">LPN · Interview Request</span></span>
+                  <span style="font-family: var(--mono); font-size: 11px; color: var(--signal); font-weight: 600;">12d</span>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr auto; align-items: center; font-size: 12px;">
+                  <span><span style="color: var(--ink); font-weight: 600;">Marcus Webb</span> <span style="font-family: var(--mono); font-size: 10px; color: var(--muted);">RN · Paperwork</span></span>
+                  <span style="font-family: var(--mono); font-size: 11px; color: var(--signal); font-weight: 600;">8d</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="em-card" style="grid-template-columns: 1fr; padding: 0; overflow: hidden;">
+              <div style="display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 10px 14px; gap: 12px;">
+                <span class="nm">Patricia Greene · Carefam Brockton</span>
+                <span style="font-family: var(--mono); font-size: 10.5px; color: var(--ink); border-bottom: 1px dotted var(--ink); padding-bottom: 1px; white-space: nowrap;">Check status →</span>
+              </div>
+              <div style="border-top: 1px solid var(--line-soft); padding: 8px 14px; display: flex; flex-direction: column; gap: 6px; background: var(--paper);">
+                <div style="display: grid; grid-template-columns: 1fr auto; align-items: center; font-size: 12px;">
+                  <span><span style="color: var(--ink); font-weight: 600;">Linda Ortiz</span> <span style="font-family: var(--mono); font-size: 10px; color: var(--muted);">CNA · Paperwork</span></span>
+                  <span style="font-family: var(--mono); font-size: 11px; color: var(--signal); font-weight: 600;">6d</span>
+                </div>
+              </div>
+            </div>
+
+            <p style="margin-top: 14px; margin-bottom: 0; color: var(--muted); font-size: 12px;">If no candidates are stalled tomorrow, this email won't send.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- FRAME 04 — Settings -->
+      <article class="wf-frame">
+        <div class="left">
+          <span class="num">Settings</span>
+          <h4>Per-stage automation settings.</h4>
+          <p>Each pipeline stage has its own threshold and message template. Ships with sensible defaults — recruiters can adjust without filing a ticket.</p>
+        </div>
+        <div class="wf-mock settings">
+          <div class="mock-bar">
+            <span class="traffic"><span></span><span></span><span></span></span>
+            <span class="ttl">Carefam — Automation Settings</span>
+            <span class="right">app.carefam.com/settings</span>
+          </div>
+          <div class="mock-body">
+            <div class="row head">
+              <span>Stage · Threshold</span>
+              <span>Message template</span>
+            </div>
+
+            <div class="row">
+              <span class="stage-cell"><span class="ord">Step 01</span><span class="nm">Interview Request</span><span class="num">5 <span class="u">days</span></span></span>
+              <span class="tpl">Hi <span class="var">{{hm_name}}</span>, <span class="var">{{candidate_name}}</span> has been waiting <span class="var">{{days_stalled}}</span> days for an interview. Could you schedule this week?</span>
+            </div>
+
+            <div class="row">
+              <span class="stage-cell"><span class="ord">Step 02</span><span class="nm">Interviewing</span><span class="num">3 <span class="u">days</span></span></span>
+              <span class="tpl">Hi <span class="var">{{hm_name}}</span>, the interview for <span class="var">{{candidate_name}}</span> was completed <span class="var">{{days_stalled}}</span> days ago — what's the next step?</span>
+            </div>
+
+            <div class="row">
+              <span class="stage-cell"><span class="ord">Step 03</span><span class="nm">Paperwork</span><span class="num">7 <span class="u">days</span></span></span>
+              <span class="tpl">Hi <span class="var">{{hm_name}}</span>, we're waiting on paperwork for <span class="var">{{candidate_name}}</span>. <span class="var">{{days_stalled}}</span> days. Anything we can help unblock?</span>
+            </div>
+
+            <div class="row">
+              <span class="stage-cell"><span class="ord">Step 04</span><span class="nm">Orientation</span><span class="num">2 <span class="u">days</span></span></span>
+              <span class="tpl">Hi <span class="var">{{hm_name}}</span>, <span class="var">{{candidate_name}}</span> still needs an orientation date confirmed. Target start: <span class="var">{{target_date}}</span>.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 06 — METRICS -->
+<section id="metrics">
+  <div class="container">
+    <div class="section-label"><span class="n">06</span> Metrics <span class="rule"></span></div>
+    <h2 class="section-title">How we'd measure it.</h2>
+    <p class="intro">
+      One north star, three leading indicators that move first, and three guardrails we shouldn't break.
+    </p>
+
+    <div class="metrics-body">
+
+      <div class="north">
+        <div class="k">North star</div>
+        <div class="v">
+          Time from interview completion to orientation day.
+          <span class="note">The KPI the assignment names. Lagging — takes weeks to move.</span>
+        </div>
+      </div>
+
+      <div class="leading-simple">
+        <article class="ind-row">
+          <div class="k">Leading · 01</div>
+          <h4>Stage advancement rate after notification.</h4>
+          <p>% of stalled candidates who move to the next stage within 5 days of an HM notification being sent.</p>
+        </article>
+
+        <article class="ind-row">
+          <div class="k">Leading · 02</div>
+          <h4>HM notification open + response rate.</h4>
+          <p>Did the automated message reach and engage the bottleneck? Open rate + stage change as proxy for response.</p>
+        </article>
+
+        <article class="ind-row">
+          <div class="k">Leading · 03</div>
+          <h4>Time from stall detection to auto-send.</h4>
+          <p>How quickly does the system detect and notify after the stage threshold is crossed?</p>
+        </article>
+      </div>
+
+      <div class="guards">
+        <div class="k">Guardrails</div>
+        <div class="list">
+          <div class="g">
+            <h5>Alert open rate</h5>
+            <p>Below 60% after month one = alert fatigue. Tune cadence.</p>
+          </div>
+          <div class="g">
+            <h5>HM complaint rate</h5>
+            <p>If managers flag messages as excessive, we're over-nudging.</p>
+          </div>
+          <div class="g">
+            <h5>Weekly email engagement</h5>
+            <p>The weekly email stays. A drop signals channel confusion.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- 07 — DEV PLAN -->
+<section id="plan">
+  <div class="container">
+    <div class="section-label"><span class="n">07</span> Dev plan <span class="rule"></span></div>
+    <h2 class="section-title">Build order — Phase 1.</h2>
+    <p class="intro">
+      Five steps, sequenced so each unblocks the next. Detection first; everything downstream depends on it.
+    </p>
+
+    <div class="plan-body">
+      <div class="plan-list">
+        <div class="plan-row">
+          <span class="step-num">1</span>
+          <div>
+            <h5>Stall detection engine with HM grouping.</h5>
+            <p>Daily job. Per-stage thresholds. Flagged candidates grouped by hiring manager — not by candidate.</p>
+          </div>
+          <span class="area">Backend</span>
+        </div>
+
+        <div class="plan-row">
+          <span class="step-num">2</span>
+          <div>
+            <h5>Automation settings.</h5>
+            <p>Per-stage threshold, message template, cooldown, and "approval required" toggle.</p>
+          </div>
+          <span class="area">Frontend + BE</span>
+        </div>
+
+        <div class="plan-row">
+          <span class="step-num">3</span>
+          <div>
+            <h5>Notifications — to the hiring manager and the recruiter.</h5>
+            <p>One consolidated message per HM per day, sent from Carefam. A daily oversight digest goes to the recruiter — informational, with a check-status link per HM.</p>
+          </div>
+          <span class="area">Backend</span>
+        </div>
+
+        <div class="plan-row">
+          <span class="step-num">4</span>
+          <div>
+            <h5>Candidate card — activity log + optional nudge.</h5>
+            <p>Full timeline of automated and manual sends. Manual nudge stays as a one-tap option.</p>
+          </div>
+          <span class="area">Frontend + BE</span>
+        </div>
+
+        <div class="plan-row">
+          <span class="step-num">5</span>
+          <div>
+            <h5>"Needs Attention" view, at-risk badges, and In-Process filters.</h5>
+            <p>The recruiter-facing UI layer. Approval queue (when enabled), at-risk badges on every row, and custom filters and sort on In-Process.</p>
+          </div>
+          <span class="area">Frontend</span>
+        </div>
+      </div>
+
+      <div class="phase2-row">
+        <div class="k">Deferred<br><b>Phase 2</b></div>
+        <ul>
+          <li>Full automation rule builder — compound triggers, branching</li>
+          <li>Weekly email redesign — digest format, deep-links</li>
+          <li>Nudge performance analytics by template, stage, HM</li>
+          <li>Deferred until Phase 1 usage tells us what's next</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="container">
+    <div class="closing-inner">
+      <h2 class="big-thanks">Thank you for your time.</h2>
+      <p class="sub-thanks" style="margin-top: 16px;">I'd love to get your feedback.</p>
+      <div class="contact">
+        <span class="name">David Friedenberg</span>
+        <span class="detail">frdavid1@gmail.com</span>
+        <span class="detail">054 217 2757</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <span><b>David Friedenberg</b> · Carefam Home Assignment</span>
+    <span>May 2026 · <a href="#top">↑ Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var gate = document.getElementById('pw-gate');
+    var input = document.getElementById('pw-input');
+    var btn = document.getElementById('pw-btn');
+    var err = document.getElementById('pw-error');
+
+    if (sessionStorage.getItem('cf-auth') === '1') {
+      gate.classList.add('hidden');
+      return;
+    }
+
+    function attempt() {
+      if (input.value === 'heycarefam') {
+        sessionStorage.setItem('cf-auth', '1');
+        gate.classList.add('hidden');
+      } else {
+        input.classList.add('error');
+        err.textContent = 'Incorrect password — try again.';
+        input.value = '';
+        input.focus();
+        setTimeout(function () { input.classList.remove('error'); }, 600);
+      }
+    }
+
+    btn.addEventListener('click', attempt);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') attempt();
+    });
+  })();
+</script>
+</body>
+</html>

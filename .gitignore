@@ -1,0 +1,9 @@
+.DS_Store
+.claude/
+.agents/
+inspiration/
+skills-lock.json
+CLAUDE.md
+*.md
+*.pdf
+current-dashboard.png
